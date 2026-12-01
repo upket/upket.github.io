@@ -8,7 +8,7 @@ platforms: [Android, Android TV]
 order: 2
 summary: History and bookmarks stay on your device. No account, no ads, no analytics.
 contact: info@upket.com
-effective: 2026-10-29
+effective: 2026-12-02
 ---
 <p>Upket Browser ("the app") is a web browser for Android phones, tablets and Android TV, published by Hien Nguyen ("we"). This policy explains what information the app handles and how.</p>
 
@@ -30,6 +30,7 @@ effective: 2026-10-29
   <tr><td>Per-site preferences (text size, page zoom, desktop or mobile site, pop-ups allowed)</td><td>Show each website the way you chose</td><td>Change them back from the menu on that site, or uninstall the app or clear app data</td></tr>
   <tr><td>Settings (language, search engine, desktop mode, dark web pages, background playback)</td><td>Remember your preferences</td><td>Uninstall the app or clear app data</td></tr>
   <tr><td>Downloaded files</td><td>Files you chose to download</td><td>Delete them from your device</td></tr>
+  <tr><td>Tor mode: whether it is on, the exit country you chose, and the list of countries with Tor exits last read</td><td>Come back in Tor mode, offer the countries before Tor connects</td><td>Uninstall the app or clear app data</td></tr>
 </table>
 <p>Private tabs use a separate storage profile. Their cookies and site data are deleted when the last private tab is closed, they do not save history, and per-site choices made in them are kept in memory only until the private session ends. App data is excluded from Android cloud backup. Uninstalling the app deletes all of it.</p>
 
@@ -72,6 +73,17 @@ effective: 2026-10-29
   <li><strong>Search suggestions</strong> – while you type in the address bar, the text you type (and your language) is sent to the search engine you chose, so it can suggest searches. Only that text goes: no page address, no cookies, nothing from private tabs. You can turn this off in Settings → Search suggestions. The search engine handles it under its own privacy policy. We receive nothing.</li>
   <li><strong>Page translation</strong> – pages are translated on your device with Google's ML Kit; the text of the page never leaves the device. The first time a language is used, its translation model (about 30 MB) is downloaded from Google. ML Kit also sends Google technical data about its own use – device model and Android version, app version, a per-installation identifier that does not identify you, performance and error data, and the languages translated – under Google's privacy policy. We receive nothing.</li>
 </ul>
+
+<h3>Tor mode</h3>
+<p>Tor mode is off unless you turn it on from the menu. While it is on, every tab, normal and private, reaches websites through the <a href="https://www.torproject.org/">Tor network</a>, run inside the app (Tor by the Tor Project, in the Guardian Project's tor-android build).</p>
+<ul>
+  <li><strong>Tor relays</strong> – your traffic passes through three Tor relays run by volunteers, who are third parties. The relays do not see both who you are and where you go: the first sees your IP address but not the site, the last (the exit) sees the site but not your IP address. Websites see the exit's IP address instead of yours. Name lookups (DNS) also go through Tor. Pages wait until Tor is ready, so nothing is sent directly while it connects.</li>
+  <li><strong>Exit country</strong> – the country your traffic leaves Tor from: Nearest (worked out on your device from your SIM, network or time zone), Any country, or one you pick. To offer the countries and choose exits in them, the app reads the list of exit relays from the Tor Project's Onionoo service (<code>onionoo.torproject.org</code>): through Tor once Tor runs, or directly when you open the country list before Tor has ever read it on your device. That request asks only for the list and contains no personal data beyond your IP address and the app's user agent.</li>
+  <li><strong>Your IP address</strong> – the site settings of a page show the address websites see, read through Tor. Your real address is read from <code>check.torproject.org</code>, directly, only when you tap Show.</li>
+  <li><strong>Turned off while Tor mode is on</strong> – WebRTC, location for websites, Google Safe Browsing, page translation (so ML Kit sends nothing) and casting. Only secure (HTTPS) connections are used, except for .onion sites, which Tor encrypts itself.</li>
+  <li><strong>What is stored</strong> – Tor mode changes how pages are reached, not what the app keeps: normal tabs keep their history as usual, private tabs keep nothing. Use private tabs if you want to leave no trace on the device.</li>
+</ul>
+<p>Tor hides your IP address from websites and your network provider, but it does not make you fully anonymous: websites you sign in to still know it is you, and the app is not Tor Browser, which also protects against browser fingerprinting. We receive nothing about your use of Tor mode.</p>
 
 <h3>Websites and third-party lists</h3>
 <p>Websites you visit, and the filter list authors listed above, are third parties governed by their own privacy policies. We do not control them.</p>
